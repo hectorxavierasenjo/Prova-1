@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentoriaHub - Plataforma de Mentoria</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>MentoriaHub</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-section="home">Início</a>
+                <a href="#mentors" class="nav-link" data-section="mentors">Mentores</a>
+                <a href="#groups" class="nav-link" data-section="groups">Grupos</a>
+                <a href="#materials" class="nav-link" data-section="materials">Materiais</a>
+                <a href="#profile" class="nav-link" data-section="profile">Perfil</a>
+                <button class="btn-logout" id="logoutBtn" style="display: none;">Sair</button>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Login/Cadastro Section -->
+        <section id="auth" class="section active">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Cadastro</button>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form active">
+                    <h2>Entrar na Plataforma</h2>
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label for="loginEmail">Email:</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Senha:</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Entrar</button>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form">
+                    <h2>Criar Conta</h2>
+                    <form id="registerFormElement">
+                        <div class="form-group">
+                            <label for="registerName">Nome:</label>
+                            <input type="text" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email:</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Senha:</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userType">Tipo de Usuário:</label>
+                            <select id="userType" required>
+                                <option value="">Selecione...</option>
+                                <option value="student">Estudante</option>
+                                <option value="mentor">Mentor</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Cadastrar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="hero">
+                <h1>Bem-vindo ao MentoriaHub</h1>
+                <p>Conecte-se com mentores especializados e desenvolva suas habilidades</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span id="totalMentors">0</span>
+                        <span>Mentores</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span id="totalStudents">0</span>
+                        <span>Estudantes</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-book"></i>
+                        <span id="totalMaterials">0</span>
+                        <span>Materiais</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mentors Section -->
+        <section id="mentors" class="section">
+            <div class="section-header">
+                <h2>Nossos Mentores</h2>
+                <div class="search-container">
+                    <input type="text" id="mentorSearch" placeholder="Buscar mentores...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div class="mentors-grid" id="mentorsGrid">
+                <!-- Mentors will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Mentor Profile Modal -->
+        <div id="mentorModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div class="mentor-profile">
+                    <div class="mentor-photo">
+                        <img id="modalMentorPhoto" src="" alt="">
+                    </div>
+                    <div class="mentor-info">
+                        <h3 id="modalMentorName"></h3>
+                        <p id="modalMentorBio"></p>
+                        <div class="mentor-areas">
+                            <h4>Áreas de Atuação:</h4>
+                            <div id="modalMentorAreas"></div>
+                        </div>
+                        <div class="mentor-availability">
+                            <h4>Disponibilidade:</h4>
+                            <p id="modalMentorAvailability"></p>
+                        </div>
+                        <button class="btn-primary" id="scheduleBtn">Agendar Mentoria</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scheduling Modal -->
+        <div id="scheduleModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Agendar Mentoria</h3>
+                <form id="scheduleForm">
+                    <div class="form-group">
+                        <label for="scheduleDate">Data:</label>
+                        <input type="date" id="scheduleDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleTime">Horário:</label>
+                        <select id="scheduleTime" required>
+                            <option value="">Selecione...</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleTopic">Tópico da Mentoria:</label>
+                        <textarea id="scheduleTopic" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Confirmar Agendamento</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Groups Section -->
+        <section id="groups" class="section">
+            <div class="section-header">
+                <h2>Grupos de Estudo</h2>
+                <button class="btn-primary" id="createGroupBtn">Criar Grupo</button>
+            </div>
+            <div class="groups-grid" id="groupsGrid">
+                <!-- Groups will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Create Group Modal -->
+        <div id="createGroupModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Criar Novo Grupo</h3>
+                <form id="createGroupForm">
+                    <div class="form-group">
+                        <label for="groupName">Nome do Grupo:</label>
+                        <input type="text" id="groupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupDescription">Descrição:</label>
+                        <textarea id="groupDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupSubject">Matéria:</label>
+                        <input type="text" id="groupSubject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupMaxMembers">Máximo de Membros:</label>
+                        <input type="number" id="groupMaxMembers" min="2" max="20" value="10" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Criar Grupo</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Materials Section -->
+        <section id="materials" class="section">
+            <div class="section-header">
+                <h2>Materiais de Estudo</h2>
+                <button class="btn-primary" id="uploadMaterialBtn">Upload Material</button>
+            </div>
+            <div class="materials-grid" id="materialsGrid">
+                <!-- Materials will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Upload Material Modal -->
+        <div id="uploadModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Upload de Material</h3>
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="materialTitle">Título:</label>
+                        <input type="text" id="materialTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="materialDescription">Descrição:</label>
+                        <textarea id="materialDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="materialCategory">Categoria:</label>
+                        <select id="materialCategory" required>
+                            <option value="">Selecione...</option>
+                            <option value="programming">Programação</option>
+                            <option value="design">Design</option>
+                            <option value="business">Negócios</option>
+                            <option value="language">Idiomas</option>
+                            <option value="other">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="materialFile">Arquivo:</label>
+                        <input type="file" id="materialFile" accept=".pdf,.doc,.docx,.txt,.jpg,.png" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Upload</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-photo">
+                        <img id="profilePhoto" src="https://via.placeholder.com/150" alt="Foto do perfil">
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Nome do Usuário</h2>
+                        <p id="profileEmail">email@exemplo.com</p>
+                        <p id="profileType">Tipo de Usuário</p>
+                    </div>
+                </div>
+                
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="sessions">Sessões</button>
+                    <button class="tab-btn" data-tab="myGroups">Meus Grupos</button>
+                    <button class="tab-btn" data-tab="myMaterials">Meus Materiais</button>
+                </div>
+
+                <div class="profile-content">
+                    <div id="sessionsTab" class="tab-content active">
+                        <h3>Minhas Sessões de Mentoria</h3>
+                        <div id="sessionsList">
+                            <!-- Sessions will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div id="myGroupsTab" class="tab-content">
+                        <h3>Grupos que Participo</h3>
+                        <div id="myGroupsList">
+                            <!-- User groups will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div id="myMaterialsTab" class="tab-content">
+                        <h3>Materiais que Enviei</h3>
+                        <div id="myMaterialsList">
+                            <!-- User materials will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+        <button id="notificationClose">&times;</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
